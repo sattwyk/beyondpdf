@@ -67,14 +67,10 @@ const documentRoutes = new Elysia({ prefix: "/documents" })
   .post(
     "/",
     async ({ body, set }) => {
-      // TODO: Get userId from auth context
-      const userId = "temp-user-id";
-
       const newDoc = await db
         .insert(document)
         .values({
           ...body,
-          userId,
         })
         .returning();
 
@@ -165,7 +161,9 @@ export default app;
 
 // Start the server when running directly
 if (import.meta.main) {
-  app.listen(3000);
+  const port = Number(process.env.PORT ?? 4000);
+
+  app.listen(port);
   // eslint-disable-next-line no-console
   console.log(
     `🦊 Elysia is running at ${app.server?.hostname}:${app.server?.port}`,

@@ -47,6 +47,7 @@ export const validation = {
     filePath: t.String(),
     fileSize: t.Optional(t.String()),
     mimeType: t.Optional(t.String()),
+    userId: t.String({ minLength: 1 }),
   }),
 
   updateDocument: t.Object({

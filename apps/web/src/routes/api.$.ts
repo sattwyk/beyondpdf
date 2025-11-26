@@ -27,6 +27,6 @@ export const Route = createFileRoute("/api/$")({
 // Eden treaty for type-safe API calls
 export const api = createIsomorphicFn()
   .server(() => treaty(apiApp))
-  .client(() => treaty<App>("localhost:3000/api"));
+  .client(() => treaty<App>("/api"));
 
 export type { App };

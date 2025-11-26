@@ -28,8 +28,13 @@ const createConnection = (config?: DatabaseConfig) => {
 
 // Default connection (lazy initialization)
 let defaultConnection: ReturnType<typeof postgres> | null = null;
+let defaultDb: ReturnType<typeof drizzle<typeof schema>> | null = null;
 
-const getConnection = () => {
+const getConnection = (config?: DatabaseConfig) => {
+  if (config) {
+    return createConnection(config);
+  }
+
   if (!defaultConnection) {
     defaultConnection = createConnection();
   }
@@ -38,12 +43,25 @@ const getConnection = () => {
 
 // Create drizzle instance with schema
 export const createDb = (config?: DatabaseConfig) => {
-  const connection = config ? createConnection(config) : getConnection();
+  const connection = getConnection(config);
   return drizzle(connection, { schema });
 };
 
-// Default database instance
-export const db = createDb();
+// Lazy default instance accessor
+const getDefaultDb = () => {
+  if (!defaultDb) {
+    defaultDb = createDb();
+  }
+  return defaultDb;
+};
+
+export const db = new Proxy({} as Database, {
+  get(_target, prop) {
+    const instance = getDefaultDb();
+    // @ts-expect-error Proxy access
+    return instance[prop];
+  },
+});
 
 // Export types
 export type Database = ReturnType<typeof createDb>;
@@ -54,4 +72,5 @@ export const closeConnection = async () => {
     await defaultConnection.end();
     defaultConnection = null;
   }
+  defaultDb = null;
 };
