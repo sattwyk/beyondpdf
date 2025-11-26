@@ -20,9 +20,6 @@
         "turbo": "^2.6.1",
         "typescript-eslint": "^8.48.0",
       },
-      "peerDependencies": {
-        "typescript": "^5",
-      },
     },
     "apps/api": {
       "name": "@beyondpdf/api",
