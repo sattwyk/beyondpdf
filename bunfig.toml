@@ -9,8 +9,6 @@ telemetry = false
 [install]
 # Ensure workspace deps are hoisted to the root node_modules (current layout)
 linker = "hoisted"
-# Link workspaces to each other instead of copying
-linkWorkspacePackages = true
 # Never auto-install on-the-fly during run; rely on bun install + lockfile
 auto = "disable"
 # Keep the text bun.lock alongside installs
