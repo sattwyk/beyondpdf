@@ -1,0 +1,4 @@
+/* UI Package styles - imports shared tailwind config */
+@import "@beyondpdf/tailwind-config";
+
+/* Component-level styles for the UI package */

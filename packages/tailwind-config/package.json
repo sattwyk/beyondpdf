@@ -1,0 +1,15 @@
+{
+  "name": "@beyondpdf/tailwind-config",
+  "version": "0.0.0",
+  "type": "module",
+  "private": true,
+  "exports": {
+    ".": "./base.css",
+    "./postcss": "./postcss.config.js"
+  },
+  "devDependencies": {
+    "postcss": "catalog:dev",
+    "tailwindcss": "catalog:dev",
+    "@tailwindcss/postcss": "catalog:dev"
+  }
+}
