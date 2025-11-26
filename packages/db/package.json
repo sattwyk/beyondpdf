@@ -1,0 +1,36 @@
+{
+  "name": "@beyondpdf/db",
+  "version": "0.0.0",
+  "type": "module",
+  "private": true,
+  "exports": {
+    ".": "./src/index.ts",
+    "./client": "./src/client.ts",
+    "./schema": "./src/schema.ts",
+    "./models": "./src/models.ts",
+    "./utils": "./src/utils.ts"
+  },
+  "scripts": {
+    "dev": "bun run --watch src/index.ts",
+    "build": "bun build src/index.ts --outdir dist --target bun",
+    "typecheck": "tsc --noEmit",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:push": "drizzle-kit push",
+    "db:studio": "drizzle-kit studio"
+  },
+  "dependencies": {
+    "drizzle-orm": "catalog:",
+    "drizzle-typebox": "catalog:",
+    "postgres": "catalog:",
+    "@paralleldrive/cuid2": "catalog:"
+  },
+  "peerDependencies": {
+    "elysia": "catalog:"
+  },
+  "devDependencies": {
+    "@types/bun": "catalog:dev",
+    "drizzle-kit": "catalog:dev",
+    "elysia": "catalog:"
+  }
+}
