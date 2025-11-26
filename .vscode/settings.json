@@ -53,5 +53,15 @@
     "typescript": "html",
     "typescriptreact": "html",
     "javascript": "html"
-  }
+  },
+  "tailwindCSS.files.include": [
+    "apps/**/*.{ts,tsx,js,jsx,css}",
+    "packages/**/*.{ts,tsx,js,jsx,css}"
+  ],
+  "tailwindCSS.files.exclude": [
+    "**/node_modules/**",
+    "**/.turbo/**",
+    "**/dist/**"
+  ],
+  "tailwindCSS.tailwindPath": "node_modules/tailwindcss"
 }
