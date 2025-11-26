@@ -1,0 +1,4 @@
+/* Import UI package globals (includes tailwind and shadcn theme) */
+@import "@beyondpdf/ui/globals.css";
+
+/* App-specific styles can go here */
