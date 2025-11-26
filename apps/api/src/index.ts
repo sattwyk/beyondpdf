@@ -150,7 +150,7 @@ const documentRoutes = new Elysia({ prefix: "/documents" })
 
 // Main app
 const app = new Elysia()
-  .get("/", () => "Hello from BeyondPDF API!")
+  .get("/", () => "Hello from BeyondPDF cool!")
   .get("/health", () => ({ status: "ok", timestamp: new Date().toISOString() }))
   .use(userRoutes)
   .use(documentRoutes);

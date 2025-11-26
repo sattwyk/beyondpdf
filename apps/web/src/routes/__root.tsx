@@ -9,6 +9,8 @@ import {
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 import type { ReactNode } from "react";
 
+import globalsCss from "@beyondpdf/ui/globals.css?url";
+
 import appCss from "../styles/app.css?url";
 
 export const Route = createRootRoute({
@@ -25,7 +27,10 @@ export const Route = createRootRoute({
         title: "BeyondPDF",
       },
     ],
-    links: [{ rel: "stylesheet", href: appCss }],
+    links: [
+      { rel: "stylesheet", href: globalsCss },
+      { rel: "stylesheet", href: appCss },
+    ],
   }),
   component: RootComponent,
 });
